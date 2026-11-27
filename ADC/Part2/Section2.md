@@ -42,7 +42,7 @@ The name “noise gain” describes how a small voltage disturbance at the non-i
 
 <p align="center"><img src="graphics/opamp-highgain.png" alt="Single-supply high-gain inverting amplifier with input coupling capacitor and 2.5 V reference" width="800"></p>
 
-Use **4.3 kΩ input resistance, 68 kΩ feedback resistance and a 1 µF input coupling capacitor**. Set the input signal to **30 mV peak**. Connect the non-inverting input to Vref. The predicted midband signal gain is approximately **−15.8**, giving an output signal of approximately **474 mV peak ** about Vref. The noise gain is **16.8**, and the upper bandwidth is approximately **23.8 kHz**, assuming a 400 kHz gain–bandwidth product.
+Use **4.3 kΩ input resistance, 68 kΩ feedback resistance and a 1 µF input coupling capacitor**. Set the input signal to **30 mV peak**. Connect the non-inverting input to Vref. The predicted midband signal gain is approximately **−15.8**, giving an output signal of approximately **474 mV peak** about Vref. The noise gain is **16.8**, and the upper bandwidth is approximately **23.8 kHz**, assuming a 400 kHz gain–bandwidth product.
 
 The input coupling capacitor also causes a low-frequency high-pass transition near **37 Hz** Hz, ignoring AWG source resistance. This is separate from the op-amp's upper bandwidth limit. Use the approximately flat region between the two transitions to estimate midband gain.
 
