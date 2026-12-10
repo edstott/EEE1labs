@@ -22,8 +22,14 @@ These are not yet fully integrated with Issie so some setup is required:
       * On Mac (Darwin), the download is also a `.tgz`, but can be extracted by just double-clicking it.
 
 2. (Windows only) Install the IssieStick USB drivers.
-   1. Download the [driver package](https://imperiallondon-my.sharepoint.com/:f:/g/personal/estott_ic_ac_uk/EpW6CD_3qMFEvWoke3HdNNkBkpuhFE7J5IlhhqzU6c8S9w?e=xxHytz) and extract the files
-   2. Run 'InstallDriver' in both of the IssieStickInstaller directories
+   
+   ~~1. Download the [driver package](https://imperiallondon-my.sharepoint.com/:f:/g/personal/estott_ic_ac_uk/EpW6CD_3qMFEvWoke3HdNNkBkpuhFE7J5IlhhqzU6c8S9w?e=xxHytz) and extract the files~~
+   ~~2. Run 'InstallDriver' in both of the IssieStickInstaller directories~~
+   1. Download and run [Zadig](https://zadig.akeo.ie/)
+   2. Enable Options → List All Devices
+   3. Choose 'IssieStick (Interface 0)' and the driver 'libusb-win32'
+      <img width="864" height="382" alt="image" src="https://github.com/user-attachments/assets/7b956c48-c333-43f6-b2a4-ce6a5ea9f238" />
+   4. Click 'Install Driver' or 'Replace Driver'. Repeat for the device 'IssieStick (Interface 1)' 
 
 ## Running the sample project
 
@@ -34,7 +40,7 @@ This repository contains an example project which displays a counter on the LED 
    1. In Windows, run `start.bat` in the main directory for OSS. This will open a terminal with the environment already loaded.
    2. In Mac or Linux, start a terminal and run `source <extracted_location>/oss-cad-suite/environment`. `<extracted location>` is the parent for OSS
    * OSS GitHub has [full instructions](https://github.com/YosysHQ/oss-cad-suite-build#installation)
-2. Run Issie in the same terminal. In Windows, `start.bat` creates a terminal for you. You'll need to change to the directory where you have extracted Issie and run `Issie`.
+2. Run Issie in the same terminal. In Windows, `start.bat` creates a terminal for you. You'll need to change to the directory where you have extracted Issie and type `Issie`.
 3. In Issie, open the 'LEDCounter' [project](downloads/LEDCounter). Open the `main` sheet. You will always need to return to `main` after editing another sheet because Issie will always try to compile the current sheet.
 5. The FPGA build options are hidden by default. Enable them by clicking View -> Show/Hide Build Tab. Open the build Tab.
    * There is a bug in Issie where if you are on the Simulations tab, then clicking on the build tab will not work. Just click on one of the other tabs first, and it should work.
