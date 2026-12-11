@@ -59,9 +59,9 @@ We are going to implement a [snake game](https://en.wikipedia.org/wiki/Snake_(vi
 The first task is to implement an up/down counter that will determine the position of the snake's head in one axis. With two of these, we will be able to control the position of the snake's head in the 2D LED array.
 
 Create a new sheet called `UPDNCTR` and make a 16-bit counter using a register and an adder. Use a register with an enable input. The counter needs to increment, decrement or stay the same depending on button presses, to correspond to moving the snake one direction or the other along an axis.
-So instead of passing a constant 1 to the adder, use a 4-input multiplexer to choose the constant as follows:
+So instead of passing a constant 1 to the adder, use a 4-input multiplexer to choose the counter step as follows:
 
-| SEL | Constant  |
+| SEL | Change to Counter  |
 | --- | -- |
 | 00  | 0 |
 | 01  | 1 |
@@ -77,12 +77,12 @@ Go back to the main sheet and remove the main counter. Keep the prescale counter
 Place two instances of the up/down counter, naming one `HEADX` and the other `HEADY`.
 Use Bus Select components to connect the bits of the `PB` port to the `DIR` inputs of the counters as follows:
 
-| `PB` Bit | Button | Function | Counter  | `DIR` bit |
-| --- | ------ | -------- | -------- | ------- |
-| 1   | Left   | $X=X-1$  | `HEADX` | 1       |
-| 2   | Down   | $Y=Y-1$  | `HEADY` | 1       |
-| 3   | Right  | $X=X+1$  | `HEADX` | 0       |
-| 4   | Up     | $Y=Y+1$  | `HEADY` | 0       |
+| `PB` Bit | Button | Function | Counter `DIR` port |
+| -------- | ------ | -------- | -------------- |
+| `PB[1]`   | Left   | $X=X-1$  | `HEADX.DIR[1]` |
+| `PB[2]`   | Down   | $Y=Y-1$  | `HEADY.DIR[1]` |
+| `PB[3]`   | Right  | $X=X+1$  | `HEADX.DIR[0]` |
+| `PB[4]`   | Up     | $Y=Y+1$  | `HEADY.DIR[0]` |
 
 We'll display the value of the two counters for now. Use a MergeWires component to join the outputs of the two counters to make a single 32-bit bus.
 Connect that bus to the `D` input of the `LEDDIGITS` component.
