@@ -3,7 +3,7 @@
 ## Using the LED array in RAM mode
 
 The project contains another LED driver block, `LEDMATRIX`, which gives you more control over the display.
-It works like a random-access memory, where each word of the memory controls one LED.
+It works like a random-access, write-only memory, where each word of the memory controls one LED.
 Remove the `LEDDIGITS` component from your main sheet and replace it with an `LEDMATRIX`.
 Wire up the 5 output ports to the corresponding sheet output ports as they were with the `LEDDIGITS`.
 
@@ -22,7 +22,7 @@ Build and upload the design. You may wish to attach viewers to the head counter 
 ## Snake Tail
 
 The snake should have a finite length and that means turning off the LED at its tail.
-The RAM-based display mode only permits you to write to one LED at a time, so we'll need to alternate between turning on the head and turning off the tail.
+The RAM-based display mode only permits you to write to one LED at a time, so we'll need to alternate between turning on the head and turning off the tail. We can do this with a simple state machine.
 
 Create a toggle flip-flop by connecting the `D` input of a D flip-flop to its `Q` output via a NOT gate. This causes it to toggle state on every clock tick.
 Use a 'D flip-flop with enable' from the catalogue and connect the `EN` input to the prescaler output so that it toggles once per prescaler period.
@@ -30,22 +30,22 @@ Double the prescaler frequency by setting the constant to -3999999.
 
 ![Diagram of the toggle flip-flop.](graphics/tff.png)
 
-The toggle will allow us to switch the memory inputs between head and tail.
+The toggle will allow us to update the head and tail alternately.
 Connect a 2-input multiplexer to the `D` input of the `LEDMATRIX`, with its `SEL` input connected to the toggle.
 When the toggle is low, we will turn on the head LED, so connect the `0` input of the multiplexer to your constant for the LED colour.
-When the toggle is high, we will turn off the LED, so connect the `1` input of the multiplexer to a constant 0.
+When the toggle is high, we will turn off the tail LED, so connect the `1` input of the multiplexer to a constant 0.
 
 We also need to switch the address between head and tail.
 For now, we will make the tail lag one prescaler cycle behind the head by connecting the head address to the `D` input of a new register (with enable) `TAIL`.
 Add another multiplexer to choose the `A` input of the `LEDMATRIX`, with the toggle driving the `SEL` input as before.
-Connect input `0` to the head address and connect input `1` to the tail address, which is the output of `TAIL`.
+Connect input `0` to the head address and connect input `1` to the tail address, which is the output of the `TAIL` register.
 
 - [ ] TODO: Diagram of tail register
 
-Finally, we need to make sure the head position only updates on every second prescaler tick, so there is one increment or decrement for every toggle cycle.
-Do this by combining the prescaler signal with the toggle signal using an AND gate.
+Finally, we need to make sure the head position only updates on every second prescaler tick, so there is one increment or decrement for every memory update cycle.
+Do this by combining the prescaler tick signal with the toggle using an AND gate.
 Connect the output of the AND gate to the enable signals of the head counters and the tail register.
-Build and upload your design. Now you should see the LEDs turning off behind the head position you move around.
+Build and upload your design. Now you should see the LEDs turning off behind the head position as you move around.
 You will see a flashing effect, especially if you leave the head stationary, due to the alternating head-tail write cycle.
 
 - [ ]  Add the logic for turning off the snake tail
