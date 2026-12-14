@@ -26,7 +26,7 @@ The RAM-based display mode only permits you to write to one LED at a time, so we
 
 Create a toggle flip-flop by connecting the `D` input of a D flip-flop to its `Q` output via a NOT gate. This causes it to toggle state on every clock tick.
 Use a 'D flip-flop with enable' from the catalogue and connect the `EN` input to the prescaler output so that it toggles once per prescaler period.
-Double the prescaler frequency by setting the constant to -3999999.
+Double the prescaler frequency by setting the constant to -2999999.
 
 ![Diagram of the toggle flip-flop.](graphics/tff.png)
 

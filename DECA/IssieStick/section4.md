@@ -106,6 +106,8 @@ It can, however, result in a tidier and more maintainable sheet.
 You also need to generate logic for the state machine outputs `Y`, which are derived quite easily from `N` according to the output table.
 You can use gates for the output logic, or you can use a 4-port DEMUX component (independent research required).
 
+Tip: to check your logic, open the sheet's truth table (Issie's Truth Table generator), which is quicker than step simulation for 64 input combinations. If a row is wrong, add temporary output ports on intermediate signals so that they appear as extra columns in the truth table, which shows which gate is at fault.
+
 - [ ] (Option 1) Implement the logic to generate `N` (next state) and `Y` (outputs) with gates.
 
 ### (Option 2) Combinational logic with ROM
@@ -118,6 +120,7 @@ On an FPGA implementation, the synthesis tool can automatically choose whether t
 ![State machine implementation with ROM for next state and outputs](graphics/smrom.png)
 
 This next state and output logic block will require a ROM with 64 words (a 6-bit address port).
+Use the asynchronous ROM component, so that `N` and `Y` change as soon as the inputs change. A synchronous ROM only updates its output on a clock edge, which would add a tick of delay.
 The address input port will be formed by merging `Q` (the current state) with the 4 relevant bits of `PB`.
 The simplified truth table above needs to be expanded by elaborating don't cares and adding the outputs.
 
@@ -126,7 +129,7 @@ The simplified truth table above needs to be expanded by elaborating don't cares
 | 00    | 0000          | 00         | 0001   | 0x00        | 0x01     |
 | 00    | 0001          | 00         | 0001   | 0x01        | 0x01     |
 | 00    | 0010          | 01         | 0010   | 0x02        | 0x12     |
-| 00    | 0011          | 00         | 0001   | 0x03        | 0x01     |
+| 00    | 0011          | 01         | 0010   | 0x03        | 0x12     |
 | …     | …             | …          | …      | …           | …        |
 
 Notice that the rows of the state transition table are ordered by increasing binary count of the two input columns, which are concatenated to form the ROM Address.
@@ -167,6 +170,15 @@ The state machine was designed to use push button signals as inputs and generate
 There is just one complication: the `PB` input port on the main sheet has 5 bits because it includes the centre button on bit 0.
 Use a bus select to connect just the upper 4 bits of `PB` to the state machine `IN`.
 Likewise, you'll need to connect your head counter `DIR` inputs to bits 0–3 of the state machine output, where previously you used bits 1–4.
+Each counter takes one bit from each half of `Y`, just as it did from `PB`: `HEADX` uses Y[0] (L) and Y[2] (R), and `HEADY` uses Y[1] (D) and Y[3] (U).
+
+| Direction | Y (URDL) | `HEADX` DIR | `HEADY` DIR |
+| ----- | ----- | ----- | ----- |
+| LEFT  | 0001 | 10 (−1) | 00 (hold) |
+| DOWN  | 0010 | 00 (hold) | 10 (−1) |
+| RIGHT | 0100 | 01 (+1) | 00 (hold) |
+| UP    | 1000 | 00 (hold) | 01 (+1) |
+
 
 Build and upload your design. Now the snake should move all the time with the buttons just acting to change the direction.
 
