@@ -17,7 +17,7 @@ These are not yet fully integrated with Issie so some setup is required:
 1. Download [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build).
    1. Go to [latest release](https://github.com/YosysHQ/oss-cad-suite-build/releases/latest) and download the appropriate file for your computer.
    2. Extract the archive:
-      * On Windows, recent releases are a `.tgz` file rather than a self-extracting `.exe`. Extract it to a location with a simple file path and no spaces, like `C:\`, so that you get `C:\oss-cad-suite`. You can do this in a terminal with `tar -xzf <downloaded file>.tgz -C C:\`. (Older releases were an `.exe` that you run to extract the archive. Your antivirus software or Windows Defender may block it. If so, you can safely ignore the warning: for Windows Defender, click "more info" and then "Run anyway".)
+      * On Windows, you will have downloaded a `.tgz` file. Move it to a location with a simple file path with no spaces, like `C:\oss-cad-suite`, and extract it with `tar -xvzf /path/to/archive.tgz`.
       * On Linux, you will have downloaded a `.tgz` file. You can extract this file using a terminal with `tar -xvzf /path/to/archive.tgz`.
       * On Mac (Darwin), the download is also a `.tgz`, but can be extracted by just double-clicking it.
 
@@ -62,7 +62,7 @@ The hardware build system does not yet produce meaningful errors, partially beca
 The synthesis step can fail for the following reasons:
 
 - There are errors in your sheets. Go to the simulation tab and check that simulation is available. If not, fix the errors that are reported
-- The project is stored in a directory path that contains spaces. Issie only shows a red 'XX' at Synthesis in this case. Watch out for Windows adding ' (2)' to the folder name when you download and unzip the repository more than once. In OneDrive for Windows, you can work around this without moving your files by creating a link to your Issie project directory with a different path. [This guide tells you how](https://blog.jongallant.com/2020/01/onedrive-rename-remove-spaces-from-folder-name/).
+- The project is stored in a directory path that contains spaces (e.g. `EEE1labs-main (2)`). In OneDrive for Windows, you can work around this without moving your files by creating a link to your Issie project directory with a different path. [This guide tells you how](https://blog.jongallant.com/2020/01/onedrive-rename-remove-spaces-from-folder-name/).
 - Issie is stored in a directory path that contains spaces. Move it to a path with no spaces.
 - OSS tools are not available. Make sure you run Issie in the OSS environment as described above every time you want to build. Running Issie directly (and not through the OSS environment terminal) will **not** work. In this case Issie shows an error box containing `spawn yosys ENOENT`.
 - (Mac only) Your project folder does not contain the 'hdl' folder with the build dependencies.
