@@ -17,7 +17,7 @@ These are not yet fully integrated with Issie so some setup is required:
 1. Download [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build).
    1. Go to [latest release](https://github.com/YosysHQ/oss-cad-suite-build/releases/latest) and download the appropriate file for your computer.
    2. Extract the archive:
-      * On Windows, you will have downloaded a `.tgz` file. Move it to a location with a simple file path with no spaces, like `C:\oss-cad-suite`, and extract it with `tar -xvzf /path/to/archive.tgz`.
+      * On Windows, move the `.exe` file that you just downloaded to a location with a simple file path, like `C:\oss-cad-suite`, then run it and it will download and extract the archive. Your antivirus software or Windows Defender may block you from doing this. If so, you can safely ignore the warning (for Windows Defender, click "more info" and then "Run anyway"). Recent releases for Windows may be a `.tgz` file instead. In that case, move it to a location with a simple file path with no spaces and extract it with `tar -xvzf /path/to/archive.tgz`.
       * On Linux, you will have downloaded a `.tgz` file. You can extract this file using a terminal with `tar -xvzf /path/to/archive.tgz`.
       * On Mac (Darwin), the download is also a `.tgz`, but can be extracted by just double-clicking it.
 
