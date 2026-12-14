@@ -18,7 +18,7 @@ An input port `COLOUR` sets the colour of the digits with a 12-bit bus made up o
 - Component `CTR1` acts as a *prescaler*.
 The clock speed of the FPGA is 12MHz, which is too fast to drive a human-viewable counter directly.
 The counter is loaded with the value -119999 and it counts up until it reaches 0, at which point it restarts and enables `REG1` for one clock tick.
-Therefore, `REG1` increments at $12 \times 10^6 \text{MHz} / 120000 = 100$ counts per second.
+Therefore, `REG1` increments at $12 \times 10^6 \text{Hz} / 120000 = 100$ counts per second.
 
 Try making some changes to the project:
 - Connect the colour port to a multiplexer controlled by the remaining 4 push buttons, so that pressing different buttons chooses a different constant
